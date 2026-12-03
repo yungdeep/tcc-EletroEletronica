@@ -16,6 +16,12 @@ Campos enviados: `bpm`, `accel_g`, `accel`, `accel_valid`, `impact`, `fall`, `fi
 
 O site precisa ficar aberto para receber dados. Na primeira conexão, a pessoa escolhe o dispositivo no seletor do navegador. O nome de acesso pode ser lembrado neste aparelho para abrir direto o painel; depois o site tenta reconectar automaticamente quando o navegador oferece `Bluetooth.getDevices()` e a permissão anterior continua ativa. Essa função não está disponível em todos os navegadores. A API BLE exige HTTPS e navegador compatível; veja a [documentação Web Bluetooth da MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API).
 
+## Aparelho de pressão compatível
+
+Na área **Registrar pressão**, conecte o monitor por **Conectar aparelho de pressão**. O site procura o serviço BLE padrão **Blood Pressure Service** (`0x1810`) e recebe indicações da característica **Blood Pressure Measurement** (`0x2A35`). Depois de conectar, inicie a medição no próprio monitor; o site converte kPa para mmHg quando necessário e salva sistólica/diastólica no histórico local. Após autorizar o aparelho uma vez, o site pode reconectar quando o navegador oferece `Bluetooth.getDevices()`.
+
+Compatibilidade não foi confirmada com um aparelho físico. Monitores que usam protocolo próprio ou só enviam os dados para o aplicativo do fabricante não aparecem nessa busca; nesses casos, use o formulário manual. A especificação é publicada pelo [Bluetooth SIG](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/BLS_v1.1.1/out/en/index-en.html).
+
 ## Carregar o firmware
 
 1. Instale o pacote de placas **esp32 by Espressif Systems** no Arduino IDE.
@@ -35,4 +41,4 @@ BLE funciona no site publicado em HTTPS. Para desenvolvimento local, use `localh
 
 ## Limites do protótipo
 
-O MAX30102 estima a frequência cardíaca pelo sinal óptico; não mede pressão arterial. Pressão e alertas familiares são demonstrações manuais ou simuladas. O limite de impacto não é um detector clínico de quedas. Os dados BLE são mostrados na página, sem envio a um servidor.
+O MAX30102 estima a frequência cardíaca pelo sinal óptico; não mede pressão arterial. Pressão pode ser digitada, simulada ou recebida de um monitor BLE compatível. Alertas familiares são demonstrações e não são enviados. O limite de impacto não é um detector clínico de quedas. Os dados BLE são mostrados na página, sem envio a um servidor.

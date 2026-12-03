@@ -25,6 +25,10 @@
   <style id="accessible-layout">
     body{font-size:18px;line-height:1.65}.app{max-width:1180px;padding:0 24px 56px}.topbar{flex-wrap:wrap;gap:14px;padding-top:16px;padding-bottom:16px}.top-right{flex-wrap:wrap;gap:10px}.nav{flex-wrap:wrap;gap:8px}.nav a{min-height:54px;padding:10px 15px;font-size:17px;color:var(--ink)}.demo{font-size:14px;padding:9px 13px}.hero h1{font-size:clamp(32px,4.6vw,44px)}.hero p:last-child,.card-sub,.notice,.ble-help,.ble-support,.helper,.footer{font-size:17px;line-height:1.6}.card-title{font-size:20px}.card-pad{padding:24px}.primary-button,.secondary-button,.danger-button{min-height:58px;padding:13px 20px;font-size:18px;font-weight:750;border-radius:14px}.field label{font-size:17px}.field input,.field select,.field textarea,input{min-height:56px;padding:12px 15px;font-size:18px}.badge{font-size:14px;padding:8px 12px}.ble-metric{padding:20px}.ble-metric-label,.ble-note{font-size:16px}.ble-metric-value{font-size:30px}.section{margin-top:34px}.section-heading h2{font-size:25px}.form-card{padding:24px}.quick-access{display:flex;flex-wrap:wrap;gap:8px}.quick-access button{min-height:52px;padding:10px 16px;font-size:17px}.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top right,#e2f2ec 0,transparent 38%),var(--paper)}.login-card{width:min(100%,700px);padding:clamp(28px,5vw,52px);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(25,57,49,.12)}.login-brand{font-size:20px;font-weight:800;color:var(--teal-dark);margin-bottom:30px}.login-card .eyebrow{font-size:15px}.login-card h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:0 0 14px;letter-spacing:-.03em}.login-card>p{font-size:19px;color:var(--muted);margin:0 0 26px}.login-form{display:grid;gap:14px}.login-form label{font-size:19px;font-weight:750}.login-form input{min-height:64px;border:2px solid #9db6ad;border-radius:14px}.login-form button{min-height:68px;font-size:20px}.login-note{margin-top:20px!important;font-size:15px!important;line-height:1.5!important}.access-button{background:var(--mint);border:1px solid #bad6cc;color:var(--teal-dark)}.access-button[aria-pressed="true"]{background:#d1e9e0}.large-text body{font-size:21px}.large-text .card-sub,.large-text .notice,.large-text .ble-help,.large-text .ble-support,.large-text .helper{font-size:19px}.large-text .nav a,.large-text button,.large-text input{font-size:19px}.app[hidden],.login-screen[hidden]{display:none!important}
   </style>
+  <style>
+    .pressure-connect-card{display:grid;gap:8px;padding:20px}.pressure-connect-card .section-intro strong,.register-card .section-intro strong{display:block;font-size:18px}.pressure-connect-card .section-intro span,.register-card .section-intro span{color:var(--muted);font-size:16px}.pressure-ble-status{margin:4px 0 0;color:var(--muted);font-size:16px}.pressure-ble-status.error{color:var(--red)}.register-card{padding:20px;display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px;margin-top:12px}.register-card .section-intro{grid-column:1/-1;margin-bottom:2px}.register-card button{min-height:56px}.pressure-actions{margin-top:4px}.pressure-actions button{min-width:220px}
+    @media(max-width:520px){.pressure-actions{display:grid;grid-template-columns:1fr}.pressure-actions button{min-width:0}.register-card{grid-template-columns:1fr;padding:14px}.register-card .section-intro,.register-card button{grid-column:1}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -51,9 +55,9 @@
       <section id="resumo" aria-labelledby="page-title">
         <div class="hero"><p class="eyebrow">Seu cuidado diário</p><h1 id="page-title" tabindex="-1">Olá, <span id="person-greeting">Pessoa monitorada</span></h1><p>Veja as medições de hoje e os avisos para a família.</p></div>
         <div class="profile-strip"><div class="person"><span class="avatar" id="avatar">PM</span><div><span class="person-name" id="person-name-display">Pessoa monitorada</span><span class="person-caption">Perfil acompanhado</span></div></div><div class="contact-quick" id="contact-quick">Avisos para Familiar 1</div></div>
-        <div class="notice" role="note"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 7v4.5M10 14.2v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><p><strong>Demonstração:</strong> pressão e alertas familiares são manuais ou simulados. Os dados do ESP32 aparecem quando conectado por BLE. Nenhuma mensagem real é enviada.</p></div>
+        <div class="notice" role="note"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 7v4.5M10 14.2v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><p><strong>Demonstração:</strong> a pressão pode ser digitada, simulada ou recebida por BLE de um aparelho compatível. Os dados do ESP32 aparecem quando conectado. Nenhuma mensagem real é enviada.</p></div>
         <div class="grid">
-          <article class="card card-pad" aria-labelledby="pressure-title"><div class="card-head"><div><h2 class="card-title" id="pressure-title">Pressão arterial de hoje</h2><p class="card-sub" id="pressure-time">Leitura de demonstração</p></div><span class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="pressure-status">Limite não configurado</span></span></div><div class="pressure-value"><strong id="pressure-value">128 / 82</strong><span>mmHg</span></div><div class="measure-parts"><span><b id="systolic-value">128</b> sistólica</span><span><b id="diastolic-value">82</b> diastólica</span></div><div class="limit-note">Limite pessoal: <strong id="limit-display">configure em Configurações</strong></div><div class="vital-footer">Valor digitado ou simulado. O MAX30102 não mede pressão arterial.</div></article>
+          <article class="card card-pad" aria-labelledby="pressure-title"><div class="card-head"><div><h2 class="card-title" id="pressure-title">Pressão arterial de hoje</h2><p class="card-sub" id="pressure-time">Leitura de demonstração</p></div><span class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="pressure-status">Limite não configurado</span></span></div><div class="pressure-value"><strong id="pressure-value">128 / 82</strong><span>mmHg</span></div><div class="measure-parts"><span><b id="systolic-value">128</b> sistólica</span><span><b id="diastolic-value">82</b> diastólica</span></div><div class="limit-note">Limite pessoal: <strong id="limit-display">configure em Configurações</strong></div><div class="vital-footer">Pode ser manual, automática ou simulada. O MAX30102 não mede pressão arterial.</div></article>
           <article class="card card-pad movement-card" aria-labelledby="movement-title"><div class="card-head"><div><h2 class="card-title" id="movement-title">Movimento</h2><p class="card-sub">Acompanhamento de períodos sem movimento</p></div><span class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="movement-status">Sem sensor</span></span></div><div class="move-state"><span class="move-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.8"/><path d="m9 21 1.5-6-3-3 2-4 4-1 3 4 3 2M10.5 15 7 18l-3 1M14 11l-1 4 4 2 1 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong id="movement-value">Aguardando dispositivo</strong><small id="movement-detail">Tempo parado: sem leitura</small></span></div><p class="card-sub">Aviso após <strong id="inactivity-display">45 min (exemplo)</strong> sem movimento.</p><div class="alert-strip" id="movement-alert" role="status" aria-live="polite"><strong>Alerta de inatividade — simulação</strong><span id="movement-alert-text">Aviso de demonstração para familiar.</span><br><a class="secondary-button sms-link" id="movement-sms" target="_blank" rel="noopener" hidden>Abrir SMS para revisar</a></div><div class="button-row"><button class="secondary-button" type="button" id="simulate-inactivity">Simular tempo parado</button><button class="secondary-button" type="button" id="register-movement">Registrar movimento</button></div></article>
         </div>
         <section class="section" id="sensor-esp32" aria-labelledby="esp-title">
@@ -77,11 +81,11 @@
         <div class="section" aria-labelledby="family-title"><div class="section-heading"><div><h2 id="family-title">Familiares para aviso</h2><p>Contatos configurados nesta sessão.</p></div></div><div class="family-card"><div class="family-item"><span class="mini">Contato principal</span><strong id="family-name-display">Familiar 1</strong><span id="family-phone-display">Telefone não informado</span></div><div class="family-item"><span class="mini">Como funciona aqui</span><strong>Aviso demonstrativo</strong><span>O protótipo mostra o alerta na tela; não envia mensagem.</span></div></div></div>
       </section>
       <section class="section" id="historico" aria-labelledby="history-title"><div class="section-heading"><div><h2 id="history-title">Medições de hoje</h2><p>Leituras registradas neste navegador e nesta sessão.</p></div></div><div class="card"><ul class="pressure-log" id="pressure-log"><li class="reading"><div><div class="reading-name">Leitura de demonstração</div><div class="reading-note">Valor fictício · sem aparelho conectado</div></div><div class="reading-value">128 / 82 <small>mmHg</small></div></li></ul></div></section>
-      <section class="section" aria-labelledby="register-title"><div class="section-heading"><div><h2 id="register-title">Registrar pressão</h2><p>Digite os valores exibidos no aparelho de pressão.</p></div></div><form class="card register-card" id="reading-form"><div class="section-intro"><strong>Nova leitura</strong><span>Use mmHg. O protótipo não recebe dados de um sensor.</span></div><div class="field"><label for="systolic-input">Sistólica</label><input id="systolic-input" inputmode="numeric" type="number" min="50" max="300" placeholder="Ex. 120" required></div><div class="field"><label for="diastolic-input">Diastólica</label><input id="diastolic-input" inputmode="numeric" type="number" min="30" max="200" placeholder="Ex. 80" required></div><button class="primary-button" type="submit">Registrar leitura</button></form></section>
+      <section class="section" aria-labelledby="register-title"><div class="section-heading"><div><h2 id="register-title">Registrar pressão</h2><p>Conecte o aparelho pelo botão para salvar a leitura automaticamente.</p></div></div><div class="card pressure-connect-card"><div class="section-intro"><strong>Leitura automática</strong><span>Conecte o aparelho por Bluetooth e inicie a medição nele. A leitura será salva aqui quando terminar.</span></div><p class="pressure-ble-status" id="pressure-ble-status" role="status" aria-live="polite">Toque em “Conectar aparelho de pressão” para procurar um aparelho compatível.</p><div class="button-row pressure-actions"><button class="primary-button" type="button" id="pressure-connect">Conectar aparelho de pressão</button><button class="secondary-button" type="button" id="pressure-disconnect" disabled>Desconectar</button></div></div><form class="card register-card" id="reading-form"><div class="section-intro"><strong>Registro manual</strong><span>Digite os valores que aparecem no aparelho. Use mmHg.</span></div><div class="field"><label for="systolic-input">Sistólica</label><input id="systolic-input" inputmode="numeric" type="number" min="50" max="300" placeholder="Ex. 120" required></div><div class="field"><label for="diastolic-input">Diastólica</label><input id="diastolic-input" inputmode="numeric" type="number" min="30" max="200" placeholder="Ex. 80" required></div><button class="primary-button" type="submit">Registrar leitura</button></form></section>
       <section class="section" aria-labelledby="demo-title"><div class="section-heading"><div><h2 id="demo-title">Experimentar alertas</h2><p>As ações abaixo são simulações locais.</p></div></div><div class="card card-pad"><div class="button-row" style="margin-top:0"><button class="danger-button" type="button" id="simulate-pressure">Simular pressão acima do limite</button><button class="secondary-button" type="button" id="clear-alerts">Limpar alertas da tela</button></div><div class="alert-strip" id="pressure-alert" role="status" aria-live="polite"><strong>Pressão acima do limite — simulação</strong><span id="pressure-alert-text">Aviso demonstrativo para familiar.</span><br><a class="secondary-button sms-link" id="pressure-sms" target="_blank" rel="noopener" hidden>Abrir SMS para revisar</a></div></div></section>
       <section class="section" aria-labelledby="events-title"><div class="section-heading"><div><h2 id="events-title">Avisos recentes</h2><p>Registro de demonstração.</p></div></div><div class="card"><ul class="events" id="events-list"><li class="event"><span class="event-mark" aria-hidden="true"></span><div><strong>Painel aberto</strong><p>Modo de demonstração iniciado.</p></div><time>agora</time></li></ul></div></section>
       <section class="section" id="configuracoes" aria-labelledby="settings-title"><div class="section-heading"><div><h2 id="settings-title">Configurações pessoais</h2><p>Dados temporários deste navegador; não são enviados.</p></div></div><form class="card form-card" id="settings-form"><div class="form-grid"><div class="field"><label for="person-input">Nome da pessoa acompanhada</label><input id="person-input" type="text" value="Pessoa monitorada" maxlength="60"></div><div class="field"><label for="family-input">Nome do familiar</label><input id="family-input" type="text" value="Familiar 1" maxlength="60"></div><div class="field"><label for="phone-input">Telefone do familiar (opcional)</label><input id="phone-input" type="tel" inputmode="tel" placeholder="+55 (00) 00000-0000" maxlength="24"><p class="helper">Para preparar uma mensagem manual no SMS, informe DDI e DDD.</p></div><p class="form-divider">Limite pessoal de pressão</p><div class="field"><label for="systolic-limit">Avisar a partir de sistólica</label><input id="systolic-limit" type="number" inputmode="numeric" min="70" max="280" placeholder="mmHg"></div><div class="field"><label for="diastolic-limit">Avisar a partir de diastólica</label><input id="diastolic-limit" type="number" inputmode="numeric" min="40" max="180" placeholder="mmHg"></div><p class="helper" style="grid-column:1/-1">Defina o limite pessoal com a equipe de saúde. Quando os dois limites estiverem configurados, o app compara cada leitura e sinaliza automaticamente se ultrapassar algum deles. Ele não faz diagnóstico.</p><p class="form-divider">Aviso de tempo sem movimento</p><div class="field"><label for="inactivity-limit">Avisar após (minutos)</label><input id="inactivity-limit" type="number" inputmode="numeric" min="1" max="1440" value="45"></div><p class="helper" style="align-self:center">Ajuste o tempo conforme a rotina. O aviso automático depende de um sensor de movimento conectado.</p></div><div class="form-actions"><button type="submit" class="primary-button">Salvar nesta sessão</button><span class="form-status" id="settings-status" aria-live="polite"></span></div></form></section>
-      <footer class="footer">Os dados BLE do ESP32 ficam nesta página; não são enviados a um servidor nem geram avisos automáticos. Pressão é manual ou simulada; o MAX30102 não mede pressão arterial. Impacto não confirma queda. O app não faz diagnóstico.</footer>
+      <footer class="footer">Os dados BLE do ESP32 e do aparelho de pressão ficam nesta página; não são enviados a um servidor. Pressão pode ser manual, recebida de aparelho BLE compatível ou simulada; o MAX30102 não mede pressão arterial. Impacto não confirma queda. O app não faz diagnóstico.</footer>
     </main>
   </div>
   <script>
@@ -102,12 +106,124 @@
       function setReading(s,d,source){current={s,d};$('pressure-value').textContent=`${s} / ${d}`;$('systolic-value').textContent=s;$('diastolic-value').textContent=d;$('pressure-time').textContent=`${source} · ${now()}`;const high=isHigh(s,d);updatePressureStatus();const li=document.createElement('li');li.className='reading';li.innerHTML='';const copy=document.createElement('div');const name=document.createElement('div');name.className='reading-name';name.textContent=high?'Leitura acima do limite de alerta':'Leitura registrada';const note=document.createElement('div');note.className='reading-note';note.textContent=`${source} · ${now()}${source==='Simulação'?' · fictícia':''}`;copy.append(name,note);const value=document.createElement('div');value.className='reading-value';value.append(document.createTextNode(`${s} / ${d} `));const unit=document.createElement('small');unit.textContent='mmHg';value.append(unit);li.append(copy,value);$('pressure-log').prepend(li);addEvent(high?'Pressão acima do limite':'Pressão registrada',`${s} / ${d} mmHg · ${source.toLowerCase()}`,high);if(high){const message=notifyFamily('pressure');addEvent('Aviso à família — simulação',message,true);}}
       $('settings-form').addEventListener('submit',e=>{e.preventDefault();paintProfile();$('settings-status').textContent='Configurações aplicadas nesta sessão.';addEvent('Configurações atualizadas','Preferências temporárias aplicadas.');});
       $('reading-form').addEventListener('submit',e=>{e.preventDefault();const s=Number($('systolic-input').value),d=Number($('diastolic-input').value);if(!s||!d)return;setReading(s,d,'Leitura manual');$('reading-form').reset();});
+      const bleSupported=Boolean(navigator.bluetooth&&window.isSecureContext);
+      function decodeSfloat(data,offset){
+        const raw=data.getUint16(offset,true);
+        if([0x07fe,0x07ff,0x0800,0x0801,0x0802].includes(raw))throw new Error('O aparelho enviou um valor de pressão inválido.');
+        let mantissa=raw&0x0fff;if(mantissa&0x0800)mantissa-=0x1000;
+        let exponent=(raw>>12)&0x0f;if(exponent&0x08)exponent-=0x10;
+        const value=mantissa*(10**exponent);
+        if(!Number.isFinite(value))throw new Error('Valor inválido.');
+        return value;
+      }
+      function parseBloodPressureMeasurement(data){
+        if(data.byteLength<7)throw new Error('O aparelho enviou uma leitura incompleta.');
+        const flags=data.getUint8(0);const factor=(flags&1)?7.50062:1;
+        const systolic=decodeSfloat(data,1)*factor;const diastolic=decodeSfloat(data,3)*factor;
+        let offset=7;if(flags&0x02)offset+=7;if(flags&0x04)offset+=2;if(flags&0x08)offset+=1;if(flags&0x10)offset+=2;
+        if(offset>data.byteLength)throw new Error('A leitura recebida está incompleta.');
+        const s=Math.round(systolic),d=Math.round(diastolic);
+        if(s<50||s>300||d<30||d>200)throw new Error('Confira os valores recebidos; a leitura não foi salva.');
+        return {s,d};
+      }
+      function handlePressureNotification(event){
+        try{
+          const {s,d}=parseBloodPressureMeasurement(event.target.value);
+          setReading(s,d,'Aparelho de pressão (BLE)');
+          $('pressure-ble-status').classList.remove('error');
+          $('pressure-ble-status').textContent=`Leitura de ${s} por ${d} mmHg recebida e salva às ${now()}.`;
+        }catch(error){
+          $('pressure-ble-status').classList.add('error');
+          $('pressure-ble-status').textContent=error.message||'Não foi possível ler os dados do aparelho.';
+        }
+      }
+      function setPressureBleState(message,state){
+        $('pressure-ble-status').textContent=message;
+        $('pressure-ble-status').classList.toggle('error',state==='error');
+        $('pressure-connect').disabled=!bleSupported||state==='connected'||state==='connecting';
+        $('pressure-disconnect').disabled=state!=='connected';
+      }
+      function schedulePressureReconnect(device){
+        if(!device||intentionalPressureDisconnect||!getLoginName()||pressureReconnectTimer)return;
+        if(pressureReconnectAttempts>=5){setPressureBleState('Desconectado. Toque para conectar novamente.','disconnected');return;}
+        const wait=Math.min(2000*(2**pressureReconnectAttempts),20000);pressureReconnectAttempts++;
+        setPressureBleState(`Conexão caiu. Tentando novamente em ${Math.round(wait/1000)} s…`,'connecting');
+        pressureReconnectTimer=setTimeout(()=>{pressureReconnectTimer=null;connectPressureDevice(device,true);},wait);
+      }
+      function handlePressureDisconnect(event){
+        const device=event?.target||pressureDevice;pressureCharacteristic=null;pressureDevice=device;
+        setPressureBleState('Aparelho desconectado.','disconnected');
+        if(!intentionalPressureDisconnect)schedulePressureReconnect(device);
+      }
+      async function connectPressureDevice(device,automatic=false){
+        pressureDevice=device;device.removeEventListener('gattserverdisconnected',handlePressureDisconnect);device.addEventListener('gattserverdisconnected',handlePressureDisconnect);
+        setPressureBleState('Conectando ao aparelho…','connecting');
+        try{
+          const server=device.gatt.connected?device.gatt:await device.gatt.connect();
+          const service=await server.getPrimaryService(BP_SERVICE_UUID);
+          pressureCharacteristic=await service.getCharacteristic(BP_MEASUREMENT_UUID);
+          await pressureCharacteristic.startNotifications();
+          pressureCharacteristic.removeEventListener('characteristicvaluechanged',handlePressureNotification);
+          pressureCharacteristic.addEventListener('characteristicvaluechanged',handlePressureNotification);
+          intentionalPressureDisconnect=false;pressureReconnectAttempts=0;
+          try{localStorage.setItem('amparo.bpDeviceId',device.id);sessionStorage.removeItem(bpDisconnectStorageKey);}catch{}
+          setPressureBleState('Conectado. Inicie a medição no aparelho; a leitura será salva aqui.','connected');
+          addEvent('Aparelho de pressão conectado','Aguardando a próxima medição por Bluetooth LE.');
+          return true;
+        }catch(error){
+          pressureCharacteristic=null;
+          if(automatic){setPressureBleState('Reconectando ao aparelho…','connecting');schedulePressureReconnect(device);return false;}
+          intentionalPressureDisconnect=true;
+          if(device.gatt&&device.gatt.connected)device.gatt.disconnect();
+          throw error;
+        }
+      }
+      async function connectPressure(){
+        if(!bleSupported){setPressureBleState('Bluetooth indisponível. Abra o site HTTPS em um navegador compatível.','error');return;}
+        intentionalPressureDisconnect=false;pressureReconnectAttempts=0;
+        try{sessionStorage.removeItem(bpDisconnectStorageKey);}catch{}
+        setPressureBleState('Escolha seu aparelho na lista do navegador…','connecting');
+        try{
+          const device=await navigator.bluetooth.requestDevice({filters:[{services:[BP_SERVICE_UUID]}]});
+          await connectPressureDevice(device,false);
+        }catch(error){
+          const cancelled=error&&error.name==='NotFoundError';
+          setPressureBleState(cancelled?'Nenhum aparelho selecionado.':'Não foi possível conectar. Confira se o aparelho usa o padrão Bluetooth de pressão.',cancelled?'disconnected':'error');
+        }
+      }
+      function disconnectPressure(){
+        intentionalPressureDisconnect=true;pressureReconnectAttempts=0;
+        if(pressureReconnectTimer){clearTimeout(pressureReconnectTimer);pressureReconnectTimer=null;}
+        try{sessionStorage.setItem(bpDisconnectStorageKey,'1');}catch{}
+        if(pressureDevice?.gatt?.connected)pressureDevice.gatt.disconnect();
+        else setPressureBleState('Aparelho desconectado.','disconnected');
+      }
+      async function autoConnectRememberedPressureDevice(){
+        if(!bleSupported||!navigator.bluetooth.getDevices||!getLoginName())return;
+        try{
+          if(sessionStorage.getItem(bpDisconnectStorageKey)==='1')return;
+          const savedId=localStorage.getItem('amparo.bpDeviceId');if(!savedId)return;
+          const devices=await navigator.bluetooth.getDevices();const device=devices.find(item=>item.id===savedId);
+          if(device){setPressureBleState('Aparelho autorizado encontrado. Conectando…','connecting');await connectPressureDevice(device,true);}
+        }catch(error){setPressureBleState('Toque em “Conectar aparelho de pressão” para tentar novamente.','disconnected');}
+      }
+      $('pressure-connect').addEventListener('click',connectPressure);
+      $('pressure-disconnect').addEventListener('click',disconnectPressure);
+      if(!bleSupported)setPressureBleState('Bluetooth indisponível. Abra o site HTTPS em um navegador compatível.','error');
       $('simulate-pressure').addEventListener('click',()=>{const c=settings();const s=c.sLimit?Math.max(160,c.sLimit+10):160;const d=c.dLimit?Math.max(100,c.dLimit+10):100;setReading(s,d,'Simulação');});
       $('simulate-inactivity').addEventListener('click',()=>{const c=settings();lastMotionMinutes=c.still+5;$('movement-status').textContent='Sem movimento';$('movement-value').textContent=`${lastMotionMinutes} min sem movimento`;$('movement-detail').textContent=`Limite configurado: ${c.still} min`;$('movement-alert').classList.add('show');const message=notifyFamily('movement');$('movement-status').textContent='Alerta simulado';addEvent('Tempo sem movimento — simulação',`${lastMotionMinutes} min · limite ${c.still} min`,true);addEvent('Aviso à família — simulação',message,true);});
       $('register-movement').addEventListener('click',()=>{lastMotionMinutes=0;$('movement-status').textContent='Movimento registrado';$('movement-value').textContent='Movimento recente';$('movement-detail').textContent=`Atualizado às ${now()} · demonstração`;$('movement-alert').classList.remove('show');addEvent('Movimento registrado','Ação manual de demonstração.');});
       $('clear-alerts').addEventListener('click',()=>{$('pressure-alert').classList.remove('show');$('movement-alert').classList.remove('show');$('pressure-sms').hidden=true;$('movement-sms').hidden=true;$('movement-status').textContent='Sem sensor';$('movement-value').textContent='Aguardando dispositivo';$('movement-detail').textContent='Tempo parado: sem leitura';addEvent('Alertas da tela limpos','Nenhuma mensagem foi enviada.');});
       document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(n=>n.removeAttribute('aria-current'));a.setAttribute('aria-current','location');}));
       $('inactivity-limit').addEventListener('input',()=>{$('inactivity-display').textContent=`${Number($('inactivity-limit').value)||45} min`;});
+      const BP_SERVICE_UUID='blood_pressure';
+      const BP_MEASUREMENT_UUID='blood_pressure_measurement';
+      const bpDisconnectStorageKey='amparo.bpManualDisconnect';
+      let pressureDevice=null;
+      let pressureCharacteristic=null;
+      let pressureReconnectTimer=null;
+      let pressureReconnectAttempts=0;
+      let intentionalPressureDisconnect=false;
       const ESP_BLE_SERVICE_UUID='7a230001-5475-4d5a-9d3f-9a6f6c2b0001';
       const ESP_BLE_DATA_UUID='7a230002-5475-4d5a-9d3f-9a6f6c2b0001';
       let esp32Device=null;
@@ -115,7 +231,6 @@
       let reconnectTimer=null;
       let reconnectAttempts=0;
       let intentionalDisconnect=false;
-      const bleSupported=Boolean(navigator.bluetooth&&window.isSecureContext);
       function setEspBleState(label,state){
         $('esp-connection-status').textContent=label;
         const badge=$('esp-connection-badge');
@@ -258,11 +373,11 @@
         $('esp-support-note').textContent='Abra este site em HTTPS no Chrome ou Edge para usar o Bluetooth.';
       }
       paintProfile();
-      $('login-form').addEventListener('submit',event=>{event.preventDefault();const name=$('login-name').value.trim()||'Pessoa acompanhada';$('login-name').value=name;saveLoginName(name);$('person-input').value=name;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();$('page-title').focus({preventScroll:true});autoConnectRememberedEsp32();});
+      $('login-form').addEventListener('submit',event=>{event.preventDefault();const name=$('login-name').value.trim()||'Pessoa acompanhada';$('login-name').value=name;saveLoginName(name);$('person-input').value=name;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();$('page-title').focus({preventScroll:true});autoConnectRememberedEsp32();autoConnectRememberedPressureDevice();});
       $('font-toggle').addEventListener('click',()=>{const enabled=!document.documentElement.classList.contains('large-text');applyLargeText(enabled);try{localStorage.setItem(fontStorageKey,enabled?'1':'0');}catch{}});
-      $('logout-button').addEventListener('click',()=>{disconnectEsp32();clearLoginName();$('dashboard').hidden=true;$('login-screen').hidden=false;$('login-name').focus();});
+      $('logout-button').addEventListener('click',()=>{disconnectEsp32();disconnectPressure();clearLoginName();$('dashboard').hidden=true;$('login-screen').hidden=false;$('login-name').focus();});
       const rememberedName=getLoginName();
-      if(rememberedName){$('login-name').value=rememberedName;$('person-input').value=rememberedName;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();autoConnectRememberedEsp32();}
+      if(rememberedName){$('login-name').value=rememberedName;$('person-input').value=rememberedName;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();autoConnectRememberedEsp32();autoConnectRememberedPressureDevice();}
     })();
   </script>
 <script>if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
