@@ -33,13 +33,13 @@
       <div class="login-brand">Amparo Família</div>
       <p class="eyebrow">Acesso simples</p>
       <h1 id="login-title">Bem-vindo ao seu painel</h1>
-      <p>Digite seu nome e toque no botão grande para continuar.</p>
+      <p>Se quiser, informe o nome da pessoa acompanhada. Depois, toque no botão grande. Neste aparelho, o painel abrirá direto nas próximas vezes.</p>
       <form id="login-form" class="login-form">
-        <label for="login-name">Seu nome</label>
-        <input id="login-name" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Maria" required>
-        <button class="primary-button" type="submit">Entrar no painel</button>
+        <label for="login-name">Nome da pessoa (opcional)</label>
+        <input id="login-name" type="text" autocomplete="name" maxlength="60" placeholder="Opcional; ex.: Maria">
+        <button class="primary-button" type="submit">Abrir o painel</button>
       </form>
-      <p class="login-note">Acesso simplificado para este aparelho. Não há senha nem conta protegida. O nome fica só nesta aba e não é enviado a um servidor.</p>
+      <p class="login-note">O nome fica guardado somente neste aparelho para facilitar o próximo acesso. Não há senha nem conta protegida. Em um aparelho compartilhado, use “Sair” para apagar o nome lembrado.</p>
     </div>
   </section>
   <div class="app" id="dashboard" hidden>
@@ -86,9 +86,12 @@
   </div>
   <script>
     (()=>{
-      const $=id=>document.getElementById(id);const loginStorageKey='amparo.loginName';const disconnectStorageKey='amparo.manualDisconnect';let current={s:128,d:82};let lastMotionMinutes=null;
-      const getLoginName=()=>{try{return sessionStorage.getItem(loginStorageKey)||'';}catch{return '';}};
-      const saveLoginName=value=>{try{sessionStorage.setItem(loginStorageKey,value);}catch{}};
+      const $=id=>document.getElementById(id);const loginStorageKey='amparo.loginName';const fontStorageKey='amparo.largeText';const disconnectStorageKey='amparo.manualDisconnect';let current={s:128,d:82};let lastMotionMinutes=null;
+      const getLoginName=()=>{try{return localStorage.getItem(loginStorageKey)||sessionStorage.getItem(loginStorageKey)||'';}catch{try{return sessionStorage.getItem(loginStorageKey)||'';}catch{return '';}}};
+      const saveLoginName=value=>{try{localStorage.setItem(loginStorageKey,value);}catch{}try{sessionStorage.setItem(loginStorageKey,value);}catch{}};
+      const clearLoginName=()=>{try{localStorage.removeItem(loginStorageKey);}catch{}try{sessionStorage.removeItem(loginStorageKey);}catch{}};
+      const applyLargeText=enabled=>{document.documentElement.classList.toggle('large-text',enabled);$('font-toggle').setAttribute('aria-pressed',String(enabled));$('font-toggle').textContent=enabled?'Letras normais':'Aumentar letras';};
+      try{applyLargeText(localStorage.getItem(fontStorageKey)==='1');}catch{applyLargeText(false);}
       const now=()=>new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date());
       const settings=()=>({person:$('person-input').value.trim()||'Pessoa monitorada',family:$('family-input').value.trim()||'Familiar',phone:$('phone-input').value.trim(),sLimit:Number($('systolic-limit').value)||null,dLimit:Number($('diastolic-limit').value)||null,still:Number($('inactivity-limit').value)||45});
       const isHigh=(s,d,cfg=settings())=>cfg.sLimit!==null&&cfg.dLimit!==null&&(s>=cfg.sLimit||d>=cfg.dLimit);
@@ -255,9 +258,9 @@
         $('esp-support-note').textContent='Abra este site em HTTPS no Chrome ou Edge para usar o Bluetooth.';
       }
       paintProfile();
-      $('login-form').addEventListener('submit',event=>{event.preventDefault();const name=$('login-name').value.trim();if(!name){$('login-name').focus();return;}saveLoginName(name);$('person-input').value=name;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();$('page-title').focus({preventScroll:true});autoConnectRememberedEsp32();});
-      $('font-toggle').addEventListener('click',()=>{const enabled=document.documentElement.classList.toggle('large-text');$('font-toggle').setAttribute('aria-pressed',String(enabled));$('font-toggle').textContent=enabled?'Letras normais':'Aumentar letras';});
-      $('logout-button').addEventListener('click',()=>{disconnectEsp32();try{sessionStorage.removeItem(loginStorageKey);}catch{}$('dashboard').hidden=true;$('login-screen').hidden=false;$('login-name').focus();});
+      $('login-form').addEventListener('submit',event=>{event.preventDefault();const name=$('login-name').value.trim()||'Pessoa acompanhada';$('login-name').value=name;saveLoginName(name);$('person-input').value=name;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();$('page-title').focus({preventScroll:true});autoConnectRememberedEsp32();});
+      $('font-toggle').addEventListener('click',()=>{const enabled=!document.documentElement.classList.contains('large-text');applyLargeText(enabled);try{localStorage.setItem(fontStorageKey,enabled?'1':'0');}catch{}});
+      $('logout-button').addEventListener('click',()=>{disconnectEsp32();clearLoginName();$('dashboard').hidden=true;$('login-screen').hidden=false;$('login-name').focus();});
       const rememberedName=getLoginName();
       if(rememberedName){$('login-name').value=rememberedName;$('person-input').value=rememberedName;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();autoConnectRememberedEsp32();}
     })();

@@ -10,7 +10,7 @@ O site é estático: abra `index.html` em um navegador compatível. Para usar BL
 
 ## Acesso simples
 
-A tela inicial pede apenas um nome para abrir o painel. O nome fica somente na sessão desta aba. Este login é uma forma de organizar a entrada; ele não protege uma conta e não usa servidor. O protótipo não deve receber senhas nem dados pessoais sensíveis.
+A tela inicial tem um nome opcional. O nome é guardado somente neste aparelho e o painel abre diretamente nas próximas visitas. Também é possível tocar em **Abrir o painel** sem digitar um nome. **Sair** apaga o nome lembrado. Este acesso simplificado não protege uma conta e não usa servidor.
 
 Os dados BLE são exibidos nesta página e não são enviados a um servidor. As leituras manuais, configurações e histórico são demonstrações locais.
 
@@ -23,7 +23,7 @@ Os dados BLE são exibidos nesta página e não são enviados a um servidor. As 
 - Nome BLE: `AmparoESP32`.
 - Envio periódico: a cada 20 segundos; um novo alerta de impacto é enviado imediatamente.
 
-Na primeira utilização, toque em **Conectar ao ESP32** e autorize o dispositivo no navegador. Depois disso, o site tenta reconectar ao ESP32 autorizado quando a versão do navegador permite.
+Na primeira utilização, toque em **Conectar ao ESP32** e autorize o dispositivo no navegador. Depois disso, o site tenta reconectar ao ESP32 autorizado ao abrir o painel, quando a versão do navegador permite. A preferência de letras maiores também fica guardada neste aparelho.
 
 Veja [BLE_DEPLOYMENT_TESTING.md](BLE_DEPLOYMENT_TESTING.md) para instalar o firmware e publicar o site.
 

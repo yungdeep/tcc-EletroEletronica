@@ -14,7 +14,7 @@ Quando o site está conectado, o firmware envia um pacote JSON a cada 20 segundo
 
 Campos enviados: `bpm`, `accel_g`, `accel`, `accel_valid`, `impact`, `fall`, `finger` e `status`.
 
-O site precisa ficar aberto para receber dados. Na primeira conexão, a pessoa escolhe o dispositivo no seletor do navegador. Depois o site tenta reconectar automaticamente quando o navegador oferece `Bluetooth.getDevices()` e a permissão anterior continua ativa. Essa função não está disponível em todos os navegadores. A API BLE exige HTTPS e navegador compatível; veja a [documentação Web Bluetooth da MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API).
+O site precisa ficar aberto para receber dados. Na primeira conexão, a pessoa escolhe o dispositivo no seletor do navegador. O nome de acesso pode ser lembrado neste aparelho para abrir direto o painel; depois o site tenta reconectar automaticamente quando o navegador oferece `Bluetooth.getDevices()` e a permissão anterior continua ativa. Essa função não está disponível em todos os navegadores. A API BLE exige HTTPS e navegador compatível; veja a [documentação Web Bluetooth da MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API).
 
 ## Carregar o firmware
 
