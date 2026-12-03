@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="description" content="Painel de cuidado com acesso simples, leituras do ESP32 por Bluetooth LE e textos fáceis de ler.">
+  <title>Amparo Família — painel de cuidado</title>
+  <style>
+    :root{color-scheme:light;--ink:#18352f;--muted:#637670;--paper:#f4f7f5;--white:#fff;--line:#dfe8e3;--teal:#176d60;--teal-dark:#11564c;--mint:#e8f3ef;--amber:#795111;--amber-bg:#fff4dd;--red:#a13e32;--red-bg:#fff0ed;--shadow:0 10px 28px rgba(25,57,49,.055);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5}button,input{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d29024;outline-offset:3px}button{touch-action:manipulation}.skip{position:fixed;z-index:20;top:8px;left:8px;padding:12px 16px;background:#fff;border-radius:10px;transform:translateY(-160%)}.skip:focus{transform:translateY(0)}
+    .app{max-width:1080px;margin:auto;padding:0 28px 40px}.topbar{position:sticky;top:0;z-index:5;margin:0 -28px 26px;padding:14px 28px;background:rgba(244,247,245,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(223,232,227,.85);display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.03em}.brand-icon{width:38px;height:38px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center}.brand-icon svg{width:22px;height:22px}.top-right{display:flex;align-items:center;gap:18px}.nav{display:flex;align-items:center;gap:5px}.nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:11px;text-decoration:none;color:#526862;font-weight:680;font-size:14px}.nav a:hover,.nav a[aria-current="location"]{background:var(--mint);color:var(--teal-dark)}.demo{display:inline-flex;align-items:center;gap:7px;border:1px solid #ebdab8;background:var(--amber-bg);color:#704c14;padding:7px 11px;border-radius:999px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;white-space:nowrap}.demo-dot{width:7px;height:7px;border-radius:50%;background:#d08a1e}
+    .hero{padding:12px 0 18px}.eyebrow{margin:0 0 7px;color:var(--teal);text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:800}.hero h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.045em;line-height:1.14;margin:0;font-weight:790}.hero p:last-child{color:var(--muted);margin:9px 0 0;font-size:15px}.profile-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 18px;padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--teal-dark);font-size:13px;font-weight:800}.person-name{font-weight:760;font-size:15px}.person-caption{display:block;color:var(--muted);font-size:12px;margin-top:1px}.contact-quick{color:var(--muted);font-size:13px;text-align:right}
+    .notice{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid #efdfbf;background:var(--amber-bg);color:#684817;border-radius:13px;margin:0 0 18px;font-size:13px}.notice svg{flex:none;margin-top:1px}.notice strong{color:#563a0c}.notice p{margin:0}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.card-pad{padding:20px}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.card-title{font-size:14px;font-weight:760;margin:0}.card-sub{font-size:12px;color:var(--muted);margin:3px 0 0}.badge{display:inline-flex;align-items:center;gap:6px;background:#f0f4f2;color:#596b65;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:750;white-space:nowrap}.badge-dot{width:7px;height:7px;background:#85958e;border-radius:50%}.pressure-value{display:flex;align-items:baseline;gap:8px;margin:19px 0 3px}.pressure-value strong{font-size:clamp(38px,7vw,52px);line-height:1;letter-spacing:-.055em}.pressure-value span{color:var(--muted);font-size:14px;font-weight:650}.measure-parts{display:flex;gap:17px;color:var(--muted);font-size:11px}.measure-parts b{color:var(--ink);font-weight:720}.limit-note{margin-top:15px;border-top:1px solid #edf1ef;padding-top:12px;color:var(--muted);font-size:12px}.limit-note strong{color:var(--ink)}.vital-footer{margin-top:9px;color:var(--muted);font-size:11px}.move-state{display:flex;align-items:center;gap:11px;margin:22px 0 8px}.move-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--mint);color:var(--teal)}.move-icon svg{width:21px;height:21px}.move-state strong{display:block;font-size:16px;line-height:1.25}.move-state small{color:var(--muted);font-size:12px}.movement-card .card-sub{max-width:230px}.alert-strip{display:none;margin:15px 0 0;padding:12px 13px;background:var(--red-bg);border:1px solid #f0c8c2;border-radius:12px;color:#7e332b;font-size:13px}.alert-strip.show{display:block}.alert-strip strong{display:block;margin-bottom:2px}.primary-button,.secondary-button,.danger-button{min-height:48px;padding:11px 14px;border-radius:11px;border:1px solid transparent;cursor:pointer;font-size:13px;font-weight:760;transition:background .15s,transform .15s}.primary-button:hover,.secondary-button:hover,.danger-button:hover{transform:translateY(-1px)}.primary-button{background:var(--teal);color:white}.primary-button:hover{background:var(--teal-dark)}.secondary-button{background:white;color:var(--ink);border-color:var(--line)}.secondary-button:hover{background:#f6f9f7}.danger-button{background:var(--red);color:white}.danger-button:hover{background:#832f27}.button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.section{margin-top:25px;scroll-margin-top:92px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.section-heading h2{font-size:19px;letter-spacing:-.025em;margin:0}.section-heading p{font-size:12px;color:var(--muted);margin:4px 0 0}.pressure-log{list-style:none;margin:0;padding:0}.reading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid #edf1ef}.reading:last-child{border-bottom:0}.reading-name{font-size:13px;font-weight:700}.reading-note{font-size:11px;color:var(--muted);margin-top:2px}.reading-value{font-weight:780;font-size:16px;white-space:nowrap}.reading-value small{font-size:10px;color:var(--muted);font-weight:650}.empty{padding:20px;color:var(--muted);font-size:13px}.family-card{display:grid;grid-template-columns:1fr 1fr;gap:12px}.family-item{padding:14px;border:1px solid var(--line);border-radius:13px}.family-item .mini{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:760}.family-item strong{display:block;margin-top:4px;font-size:14px}.family-item span:last-child{display:block;margin-top:2px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.form-card{padding:18px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:720}.field input{width:100%;min-height:46px;border:1px solid #cfdcd5;border-radius:10px;background:#fff;padding:10px 12px;color:var(--ink)}.field input::placeholder{color:#94a19b}.helper{font-size:11px;color:var(--muted);line-height:1.45;margin:0}.form-divider{grid-column:1/-1;margin:2px 0 0;padding-top:12px;border-top:1px solid #edf1ef;font-size:12px;font-weight:780}.form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.form-status{font-size:12px;color:var(--teal-dark)}.register-card{padding:18px;display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:11px}.register-card .section-intro{grid-column:1/-1;margin-bottom:2px}.register-card .section-intro strong{display:block;font-size:14px}.register-card .section-intro span{color:var(--muted);font-size:11px}.events{list-style:none;margin:0;padding:0}.event{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding:13px 15px;border-bottom:1px solid #edf1ef}.event:last-child{border-bottom:0}.event-mark{width:8px;height:8px;border-radius:50%;background:#70978c;margin-top:5px}.event-mark.alert{background:var(--red)}.event strong{font-size:12px;display:block}.event p{font-size:11px;color:var(--muted);margin:2px 0 0}.event time{font-size:10px;color:var(--muted);white-space:nowrap}.footer{padding:20px 2px calc(8px + env(safe-area-inset-bottom));color:var(--muted);font-size:11px;line-height:1.55}.sms-link{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none}.sms-link[hidden]{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){.app{padding:0 20px calc(32px + env(safe-area-inset-bottom))}.topbar{margin:0 -20px 20px;padding:11px 20px}.top-right{gap:8px}.nav a{padding:0 10px;font-size:12px}.demo{font-size:10px;padding:6px 8px}.grid{grid-template-columns:1fr}.card-pad{padding:18px}.section{margin-top:22px}.section-heading h2{font-size:18px}}
+    @media(max-width:520px){body{font-size:15px}.app{padding-left:14px;padding-right:14px}.topbar{margin-left:-14px;margin-right:-14px;padding:10px 14px;align-items:flex-start;flex-direction:column;gap:8px}.brand-icon{width:34px;height:34px;border-radius:11px}.brand{font-size:16px}.top-right{width:100%;justify-content:space-between;gap:8px}.nav{overflow-x:auto;scrollbar-width:thin;max-width:calc(100vw - 132px)}.nav a{min-height:42px;flex:none;padding:0 9px;font-size:12px}.demo{flex:none}.hero{padding-top:3px}.hero h1{font-size:29px}.hero p:last-child{font-size:14px}.profile-strip{align-items:flex-start;padding:12px;gap:8px}.avatar{width:38px;height:38px}.person-name{font-size:13px}.person-caption,.contact-quick{font-size:10px}.contact-quick{max-width:104px}.notice{padding:11px 12px;font-size:12px}.card-pad{padding:16px}.pressure-value{margin-top:18px}.pressure-value strong{font-size:44px}.button-row{display:grid;grid-template-columns:1fr}.primary-button,.secondary-button,.danger-button{width:100%;min-height:48px}.family-card{grid-template-columns:1fr}.form-card{padding:14px}.form-grid{grid-template-columns:1fr;gap:11px}.form-divider{grid-column:1}.register-card{grid-template-columns:1fr 1fr;padding:14px}.register-card .section-intro{grid-column:1/-1}.register-card button{grid-column:1/-1}.reading{padding:12px}.section{scroll-margin-top:130px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+    .ble-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 12px}.ble-metric{min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfdfc}.ble-metric-label{display:block;color:var(--muted);font-size:13px}.ble-metric-value{display:block;margin-top:4px;font-size:22px;font-weight:750;letter-spacing:-.03em;overflow-wrap:anywhere}.ble-metric-value small{font-size:13px;font-weight:600}.ble-note,.ble-support{display:block;margin:4px 0 0;color:var(--muted);font-size:13px}.ble-help{margin:14px 0 0;color:var(--muted);font-size:13px}.ble-actions{margin-top:16px}.ble-badge.connected .badge-dot{background:#237b4b}.ble-badge.error .badge-dot{background:var(--red)}.ble-metric-value.alert{color:var(--red)}@media(max-width:700px){.ble-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <style id="accessible-layout">
+    body{font-size:18px;line-height:1.65}.app{max-width:1180px;padding:0 24px 56px}.topbar{flex-wrap:wrap;gap:14px;padding-top:16px;padding-bottom:16px}.top-right{flex-wrap:wrap;gap:10px}.nav{flex-wrap:wrap;gap:8px}.nav a{min-height:54px;padding:10px 15px;font-size:17px;color:var(--ink)}.demo{font-size:14px;padding:9px 13px}.hero h1{font-size:clamp(32px,4.6vw,44px)}.hero p:last-child,.card-sub,.notice,.ble-help,.ble-support,.helper,.footer{font-size:17px;line-height:1.6}.card-title{font-size:20px}.card-pad{padding:24px}.primary-button,.secondary-button,.danger-button{min-height:58px;padding:13px 20px;font-size:18px;font-weight:750;border-radius:14px}.field label{font-size:17px}.field input,.field select,.field textarea,input{min-height:56px;padding:12px 15px;font-size:18px}.badge{font-size:14px;padding:8px 12px}.ble-metric{padding:20px}.ble-metric-label,.ble-note{font-size:16px}.ble-metric-value{font-size:30px}.section{margin-top:34px}.section-heading h2{font-size:25px}.form-card{padding:24px}.quick-access{display:flex;flex-wrap:wrap;gap:8px}.quick-access button{min-height:52px;padding:10px 16px;font-size:17px}.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top right,#e2f2ec 0,transparent 38%),var(--paper)}.login-card{width:min(100%,700px);padding:clamp(28px,5vw,52px);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(25,57,49,.12)}.login-brand{font-size:20px;font-weight:800;color:var(--teal-dark);margin-bottom:30px}.login-card .eyebrow{font-size:15px}.login-card h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:0 0 14px;letter-spacing:-.03em}.login-card>p{font-size:19px;color:var(--muted);margin:0 0 26px}.login-form{display:grid;gap:14px}.login-form label{font-size:19px;font-weight:750}.login-form input{min-height:64px;border:2px solid #9db6ad;border-radius:14px}.login-form button{min-height:68px;font-size:20px}.login-note{margin-top:20px!important;font-size:15px!important;line-height:1.5!important}.access-button{background:var(--mint);border:1px solid #bad6cc;color:var(--teal-dark)}.access-button[aria-pressed="true"]{background:#d1e9e0}.large-text body{font-size:21px}.large-text .card-sub,.large-text .notice,.large-text .ble-help,.large-text .ble-support,.large-text .helper{font-size:19px}.large-text .nav a,.large-text button,.large-text input{font-size:19px}.app[hidden],.login-screen[hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-brand">Amparo Família</div>
+      <p class="eyebrow">Acesso simples</p>
+      <h1 id="login-title">Bem-vindo ao seu painel</h1>
+      <p>Digite seu nome e toque no botão grande para continuar.</p>
+      <form id="login-form" class="login-form">
+        <label for="login-name">Seu nome</label>
+        <input id="login-name" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Maria" required>
+        <button class="primary-button" type="submit">Entrar no painel</button>
+      </form>
+      <p class="login-note">Acesso simplificado para este aparelho. Não há senha nem conta protegida. O nome fica só nesta aba e não é enviado a um servidor.</p>
+    </div>
+  </section>
+  <div class="app" id="dashboard" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20.2 8.4c0 5-8.2 10.1-8.2 10.1S3.8 13.4 3.8 8.4a4.5 4.5 0 0 1 8.2-2.5 4.5 4.5 0 0 1 8.2 2.5Z" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.2h3l1.5-2.5 2.2 4.7 1.5-2.2h2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Amparo Família</div>
+      <div class="top-right"><nav class="nav" aria-label="Navegação"><a href="#resumo" aria-current="location">Painel inicial</a><a href="#sensor-esp32">Sensor</a><a href="#historico">Medições</a><a href="#configuracoes">Ajustes</a></nav><span class="demo"><span class="demo-dot" aria-hidden="true"></span>Demonstração</span><div class="quick-access"><button class="secondary-button access-button" id="font-toggle" type="button" aria-pressed="false">Aumentar letras</button><button class="secondary-button access-button" id="logout-button" type="button">Sair</button></div></div>
+    </header>
+    <main id="conteudo">
+      <section id="resumo" aria-labelledby="page-title">
+        <div class="hero"><p class="eyebrow">Seu cuidado diário</p><h1 id="page-title" tabindex="-1">Olá, <span id="person-greeting">Pessoa monitorada</span></h1><p>Veja as medições de hoje e os avisos para a família.</p></div>
+        <div class="profile-strip"><div class="person"><span class="avatar" id="avatar">PM</span><div><span class="person-name" id="person-name-display">Pessoa monitorada</span><span class="person-caption">Perfil acompanhado</span></div></div><div class="contact-quick" id="contact-quick">Avisos para Familiar 1</div></div>
+        <div class="notice" role="note"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 7v4.5M10 14.2v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><p><strong>Demonstração:</strong> pressão e alertas familiares são manuais ou simulados. Os dados do ESP32 aparecem quando conectado por BLE. Nenhuma mensagem real é enviada.</p></div>
+        <div class="grid">
+          <article class="card card-pad" aria-labelledby="pressure-title"><div class="card-head"><div><h2 class="card-title" id="pressure-title">Pressão arterial de hoje</h2><p class="card-sub" id="pressure-time">Leitura de demonstração</p></div><span class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="pressure-status">Limite não configurado</span></span></div><div class="pressure-value"><strong id="pressure-value">128 / 82</strong><span>mmHg</span></div><div class="measure-parts"><span><b id="systolic-value">128</b> sistólica</span><span><b id="diastolic-value">82</b> diastólica</span></div><div class="limit-note">Limite pessoal: <strong id="limit-display">configure em Configurações</strong></div><div class="vital-footer">Valor digitado ou simulado. O MAX30102 não mede pressão arterial.</div></article>
+          <article class="card card-pad movement-card" aria-labelledby="movement-title"><div class="card-head"><div><h2 class="card-title" id="movement-title">Movimento</h2><p class="card-sub">Acompanhamento de períodos sem movimento</p></div><span class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="movement-status">Sem sensor</span></span></div><div class="move-state"><span class="move-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.8"/><path d="m9 21 1.5-6-3-3 2-4 4-1 3 4 3 2M10.5 15 7 18l-3 1M14 11l-1 4 4 2 1 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong id="movement-value">Aguardando dispositivo</strong><small id="movement-detail">Tempo parado: sem leitura</small></span></div><p class="card-sub">Aviso após <strong id="inactivity-display">45 min (exemplo)</strong> sem movimento.</p><div class="alert-strip" id="movement-alert" role="status" aria-live="polite"><strong>Alerta de inatividade — simulação</strong><span id="movement-alert-text">Aviso de demonstração para familiar.</span><br><a class="secondary-button sms-link" id="movement-sms" target="_blank" rel="noopener" hidden>Abrir SMS para revisar</a></div><div class="button-row"><button class="secondary-button" type="button" id="simulate-inactivity">Simular tempo parado</button><button class="secondary-button" type="button" id="register-movement">Registrar movimento</button></div></article>
+        </div>
+        <section class="section" id="sensor-esp32" aria-labelledby="esp-title">
+          <div class="section-heading"><div><h2 id="esp-title">Dados do ESP32</h2><p>O ESP32 envia leituras automaticamente a cada 20 segundos. Alertas de impacto são enviados assim que aparecem.</p></div></div>
+          <article class="card card-pad">
+            <div class="card-head">
+              <div><h3 class="card-title">MAX30102 + MPU6050</h3><p class="card-sub">ESP32 DevKit V1 · AmparoESP32</p></div>
+              <span class="badge ble-badge" id="esp-connection-badge"><span class="badge-dot" aria-hidden="true"></span><span id="esp-connection-status">Não conectado</span></span>
+            </div>
+            <p class="ble-help">O MAX30102 estima a frequência cardíaca pelo sinal óptico; ele não mede pressão arterial. A aceleração é a magnitude em g. O alerta indica impacto acima de 2,5 g nos últimos 3 segundos e não confirma uma queda.</p>
+            <div class="ble-metrics">
+              <div class="ble-metric"><span class="ble-metric-label">Frequência cardíaca</span><strong class="ble-metric-value" id="esp-bpm">— <small>BPM</small></strong><span class="ble-note" id="esp-bpm-note">Aguardando dados do ESP32.</span></div>
+              <div class="ble-metric"><span class="ble-metric-label">Aceleração total</span><strong class="ble-metric-value" id="esp-acceleration">— <small>g</small></strong><span class="ble-note" id="esp-acceleration-note">Aguardando leitura do MPU6050.</span></div>
+              <div class="ble-metric"><span class="ble-metric-label">Impacto recente</span><strong class="ble-metric-value" id="esp-impact">Sem alerta</strong><span class="ble-note" id="esp-impact-note">Aguardando leitura.</span></div>
+              <div class="ble-metric"><span class="ble-metric-label">Status do ESP32</span><strong class="ble-metric-value" id="esp-device-status">Aguardando</strong><span class="ble-note" id="esp-last-update">Nenhum pacote recebido.</span></div>
+            </div>
+            <p class="ble-support" id="esp-support-note" aria-live="polite">Toque em “Conectar ao ESP32” e escolha AmparoESP32 uma vez. Depois, tentaremos reconectar automaticamente quando o navegador permitir.</p>
+            <div class="button-row ble-actions"><button class="primary-button" type="button" id="esp-connect">Conectar ao ESP32</button><button class="secondary-button" type="button" id="esp-disconnect" disabled>Desconectar</button></div>
+          </article>
+        </section>
+        <div class="section" aria-labelledby="family-title"><div class="section-heading"><div><h2 id="family-title">Familiares para aviso</h2><p>Contatos configurados nesta sessão.</p></div></div><div class="family-card"><div class="family-item"><span class="mini">Contato principal</span><strong id="family-name-display">Familiar 1</strong><span id="family-phone-display">Telefone não informado</span></div><div class="family-item"><span class="mini">Como funciona aqui</span><strong>Aviso demonstrativo</strong><span>O protótipo mostra o alerta na tela; não envia mensagem.</span></div></div></div>
+      </section>
+      <section class="section" id="historico" aria-labelledby="history-title"><div class="section-heading"><div><h2 id="history-title">Medições de hoje</h2><p>Leituras registradas neste navegador e nesta sessão.</p></div></div><div class="card"><ul class="pressure-log" id="pressure-log"><li class="reading"><div><div class="reading-name">Leitura de demonstração</div><div class="reading-note">Valor fictício · sem aparelho conectado</div></div><div class="reading-value">128 / 82 <small>mmHg</small></div></li></ul></div></section>
+      <section class="section" aria-labelledby="register-title"><div class="section-heading"><div><h2 id="register-title">Registrar pressão</h2><p>Digite os valores exibidos no aparelho de pressão.</p></div></div><form class="card register-card" id="reading-form"><div class="section-intro"><strong>Nova leitura</strong><span>Use mmHg. O protótipo não recebe dados de um sensor.</span></div><div class="field"><label for="systolic-input">Sistólica</label><input id="systolic-input" inputmode="numeric" type="number" min="50" max="300" placeholder="Ex. 120" required></div><div class="field"><label for="diastolic-input">Diastólica</label><input id="diastolic-input" inputmode="numeric" type="number" min="30" max="200" placeholder="Ex. 80" required></div><button class="primary-button" type="submit">Registrar leitura</button></form></section>
+      <section class="section" aria-labelledby="demo-title"><div class="section-heading"><div><h2 id="demo-title">Experimentar alertas</h2><p>As ações abaixo são simulações locais.</p></div></div><div class="card card-pad"><div class="button-row" style="margin-top:0"><button class="danger-button" type="button" id="simulate-pressure">Simular pressão acima do limite</button><button class="secondary-button" type="button" id="clear-alerts">Limpar alertas da tela</button></div><div class="alert-strip" id="pressure-alert" role="status" aria-live="polite"><strong>Pressão acima do limite — simulação</strong><span id="pressure-alert-text">Aviso demonstrativo para familiar.</span><br><a class="secondary-button sms-link" id="pressure-sms" target="_blank" rel="noopener" hidden>Abrir SMS para revisar</a></div></div></section>
+      <section class="section" aria-labelledby="events-title"><div class="section-heading"><div><h2 id="events-title">Avisos recentes</h2><p>Registro de demonstração.</p></div></div><div class="card"><ul class="events" id="events-list"><li class="event"><span class="event-mark" aria-hidden="true"></span><div><strong>Painel aberto</strong><p>Modo de demonstração iniciado.</p></div><time>agora</time></li></ul></div></section>
+      <section class="section" id="configuracoes" aria-labelledby="settings-title"><div class="section-heading"><div><h2 id="settings-title">Configurações pessoais</h2><p>Dados temporários deste navegador; não são enviados.</p></div></div><form class="card form-card" id="settings-form"><div class="form-grid"><div class="field"><label for="person-input">Nome da pessoa acompanhada</label><input id="person-input" type="text" value="Pessoa monitorada" maxlength="60"></div><div class="field"><label for="family-input">Nome do familiar</label><input id="family-input" type="text" value="Familiar 1" maxlength="60"></div><div class="field"><label for="phone-input">Telefone do familiar (opcional)</label><input id="phone-input" type="tel" inputmode="tel" placeholder="+55 (00) 00000-0000" maxlength="24"><p class="helper">Para preparar uma mensagem manual no SMS, informe DDI e DDD.</p></div><p class="form-divider">Limite pessoal de pressão</p><div class="field"><label for="systolic-limit">Avisar a partir de sistólica</label><input id="systolic-limit" type="number" inputmode="numeric" min="70" max="280" placeholder="mmHg"></div><div class="field"><label for="diastolic-limit">Avisar a partir de diastólica</label><input id="diastolic-limit" type="number" inputmode="numeric" min="40" max="180" placeholder="mmHg"></div><p class="helper" style="grid-column:1/-1">Defina o limite pessoal com a equipe de saúde. Quando os dois limites estiverem configurados, o app compara cada leitura e sinaliza automaticamente se ultrapassar algum deles. Ele não faz diagnóstico.</p><p class="form-divider">Aviso de tempo sem movimento</p><div class="field"><label for="inactivity-limit">Avisar após (minutos)</label><input id="inactivity-limit" type="number" inputmode="numeric" min="1" max="1440" value="45"></div><p class="helper" style="align-self:center">Ajuste o tempo conforme a rotina. O aviso automático depende de um sensor de movimento conectado.</p></div><div class="form-actions"><button type="submit" class="primary-button">Salvar nesta sessão</button><span class="form-status" id="settings-status" aria-live="polite"></span></div></form></section>
+      <footer class="footer">Os dados BLE do ESP32 ficam nesta página; não são enviados a um servidor nem geram avisos automáticos. Pressão é manual ou simulada; o MAX30102 não mede pressão arterial. Impacto não confirma queda. O app não faz diagnóstico.</footer>
+    </main>
+  </div>
+  <script>
+    (()=>{
+      const $=id=>document.getElementById(id);const loginStorageKey='amparo.loginName';const disconnectStorageKey='amparo.manualDisconnect';let current={s:128,d:82};let lastMotionMinutes=null;
+      const getLoginName=()=>{try{return sessionStorage.getItem(loginStorageKey)||'';}catch{return '';}};
+      const saveLoginName=value=>{try{sessionStorage.setItem(loginStorageKey,value);}catch{}};
+      const now=()=>new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+      const settings=()=>({person:$('person-input').value.trim()||'Pessoa monitorada',family:$('family-input').value.trim()||'Familiar',phone:$('phone-input').value.trim(),sLimit:Number($('systolic-limit').value)||null,dLimit:Number($('diastolic-limit').value)||null,still:Number($('inactivity-limit').value)||45});
+      const isHigh=(s,d,cfg=settings())=>cfg.sLimit!==null&&cfg.dLimit!==null&&(s>=cfg.sLimit||d>=cfg.dLimit);
+      function paintProfile(){const c=settings();$('person-greeting').textContent=c.person;$('person-name-display').textContent=c.person;$('avatar').textContent=c.person.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();$('family-name-display').textContent=c.family;$('family-phone-display').textContent=c.phone||'Telefone não informado';$('contact-quick').textContent=`Avisos para ${c.family}`;$('inactivity-display').textContent=`${c.still} min${$('inactivity-limit').value?'':' (exemplo)'}`;$('limit-display').textContent=c.sLimit&&c.dLimit?`${c.sLimit} / ${c.dLimit} mmHg`:'configure em Configurações';updatePressureStatus();}
+      function updatePressureStatus(){const c=settings();$('pressure-status').textContent=(!c.sLimit||!c.dLimit)?'Limite não configurado':(isHigh(current.s,current.d,c)?'Acima do limite':'Dentro do limite de alerta');}
+      function addEvent(title,detail,alert=false){const li=document.createElement('li');li.className='event';const mark=document.createElement('span');mark.className=`event-mark${alert?' alert':''}`;mark.setAttribute('aria-hidden','true');const copy=document.createElement('div');const strong=document.createElement('strong');strong.textContent=title;const p=document.createElement('p');p.textContent=detail;copy.append(strong,p);const t=document.createElement('time');t.dateTime=new Date().toISOString();t.textContent=now();li.append(mark,copy,t);$('events-list').prepend(li);}
+      function notifyFamily(kind){const c=settings();const message=`Alerta de demonstração preparado para ${c.family}. Nenhuma mensagem foi enviada automaticamente.`;const prefix='TESTE do app Cuidado: ';const body=kind==='pressure'?`${prefix}foi registrada pressão de ${current.s}/${current.d} mmHg para ${c.person} às ${now()}. Confira a leitura diretamente com a pessoa.`:`${prefix}simulação de ${lastMotionMinutes} minutos sem movimento para ${c.person}, às ${now()}. Confira diretamente com a pessoa.`;const link=$(kind==='pressure'?'pressure-sms':'movement-sms');const digits=c.phone.replace(/\D/g,'');if(digits.length>=10){link.href=`sms:+${digits}?body=${encodeURIComponent(body)}`;link.hidden=false;}else{link.hidden=true;}if(kind==='pressure'){$('pressure-alert').classList.add('show');$('pressure-alert-text').textContent=message;}else{$('movement-alert').classList.add('show');$('movement-alert-text').textContent=message;}return message;}
+      function setReading(s,d,source){current={s,d};$('pressure-value').textContent=`${s} / ${d}`;$('systolic-value').textContent=s;$('diastolic-value').textContent=d;$('pressure-time').textContent=`${source} · ${now()}`;const high=isHigh(s,d);updatePressureStatus();const li=document.createElement('li');li.className='reading';li.innerHTML='';const copy=document.createElement('div');const name=document.createElement('div');name.className='reading-name';name.textContent=high?'Leitura acima do limite de alerta':'Leitura registrada';const note=document.createElement('div');note.className='reading-note';note.textContent=`${source} · ${now()}${source==='Simulação'?' · fictícia':''}`;copy.append(name,note);const value=document.createElement('div');value.className='reading-value';value.append(document.createTextNode(`${s} / ${d} `));const unit=document.createElement('small');unit.textContent='mmHg';value.append(unit);li.append(copy,value);$('pressure-log').prepend(li);addEvent(high?'Pressão acima do limite':'Pressão registrada',`${s} / ${d} mmHg · ${source.toLowerCase()}`,high);if(high){const message=notifyFamily('pressure');addEvent('Aviso à família — simulação',message,true);}}
+      $('settings-form').addEventListener('submit',e=>{e.preventDefault();paintProfile();$('settings-status').textContent='Configurações aplicadas nesta sessão.';addEvent('Configurações atualizadas','Preferências temporárias aplicadas.');});
+      $('reading-form').addEventListener('submit',e=>{e.preventDefault();const s=Number($('systolic-input').value),d=Number($('diastolic-input').value);if(!s||!d)return;setReading(s,d,'Leitura manual');$('reading-form').reset();});
+      $('simulate-pressure').addEventListener('click',()=>{const c=settings();const s=c.sLimit?Math.max(160,c.sLimit+10):160;const d=c.dLimit?Math.max(100,c.dLimit+10):100;setReading(s,d,'Simulação');});
+      $('simulate-inactivity').addEventListener('click',()=>{const c=settings();lastMotionMinutes=c.still+5;$('movement-status').textContent='Sem movimento';$('movement-value').textContent=`${lastMotionMinutes} min sem movimento`;$('movement-detail').textContent=`Limite configurado: ${c.still} min`;$('movement-alert').classList.add('show');const message=notifyFamily('movement');$('movement-status').textContent='Alerta simulado';addEvent('Tempo sem movimento — simulação',`${lastMotionMinutes} min · limite ${c.still} min`,true);addEvent('Aviso à família — simulação',message,true);});
+      $('register-movement').addEventListener('click',()=>{lastMotionMinutes=0;$('movement-status').textContent='Movimento registrado';$('movement-value').textContent='Movimento recente';$('movement-detail').textContent=`Atualizado às ${now()} · demonstração`;$('movement-alert').classList.remove('show');addEvent('Movimento registrado','Ação manual de demonstração.');});
+      $('clear-alerts').addEventListener('click',()=>{$('pressure-alert').classList.remove('show');$('movement-alert').classList.remove('show');$('pressure-sms').hidden=true;$('movement-sms').hidden=true;$('movement-status').textContent='Sem sensor';$('movement-value').textContent='Aguardando dispositivo';$('movement-detail').textContent='Tempo parado: sem leitura';addEvent('Alertas da tela limpos','Nenhuma mensagem foi enviada.');});
+      document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(n=>n.removeAttribute('aria-current'));a.setAttribute('aria-current','location');}));
+      $('inactivity-limit').addEventListener('input',()=>{$('inactivity-display').textContent=`${Number($('inactivity-limit').value)||45} min`;});
+      const ESP_BLE_SERVICE_UUID='7a230001-5475-4d5a-9d3f-9a6f6c2b0001';
+      const ESP_BLE_DATA_UUID='7a230002-5475-4d5a-9d3f-9a6f6c2b0001';
+      let esp32Device=null;
+      let esp32Characteristic=null;
+      let reconnectTimer=null;
+      let reconnectAttempts=0;
+      let intentionalDisconnect=false;
+      const bleSupported=Boolean(navigator.bluetooth&&window.isSecureContext);
+      function setEspBleState(label,state){
+        $('esp-connection-status').textContent=label;
+        const badge=$('esp-connection-badge');
+        badge.classList.toggle('connected',state==='connected');
+        badge.classList.toggle('error',state==='error');
+        $('esp-connect').disabled=!bleSupported||state==='connected'||state==='connecting';
+        $('esp-disconnect').disabled=state!=='connected';
+      }
+      function displayEsp32Packet(packet){
+        const bpm=Number(packet.bpm);
+        const fingerPresent=packet.finger!==false;
+        const bpmReady=fingerPresent&&Number.isFinite(bpm)&&bpm>0;
+        $('esp-bpm').innerHTML=(bpmReady?String(Math.round(bpm)):'—')+' <small>BPM</small>';
+        $('esp-bpm-note').textContent=!fingerPresent?'Sem dedo no sensor.':(bpmReady?'Estimativa recebida do MAX30102.':'Aguardando sinal de pulso.');
+        const accel=Number(packet.accel_g??packet.accel);
+        const accelValid=packet.accel_valid!==false&&Number.isFinite(accel);
+        $('esp-acceleration').innerHTML=(accelValid?accel.toFixed(2):'—')+' <small>g</small>';
+        $('esp-acceleration-note').textContent=accelValid?'Magnitude lida pelo MPU6050.':'Leitura do MPU6050 indisponível.';
+        const impactValue=packet.impact??packet.fall;
+        const impact=impactValue===true||impactValue===1||impactValue==='true';
+        $('esp-impact').textContent=impact?'Impacto detectado':'Sem alerta';
+        $('esp-impact').classList.toggle('alert',impact);
+        $('esp-impact-note').textContent=impact?'Pico recente acima do limite.':'Sem pico acima do limite agora.';
+        $('esp-device-status').textContent=String(packet.status||'—').slice(0,48);
+        $('esp-last-update').textContent='Último pacote: '+now();
+      }
+      function handleEsp32Notification(event){
+        try{
+          const value=event.target.value;
+          const bytes=new Uint8Array(value.buffer,value.byteOffset,value.byteLength);
+          const packet=JSON.parse(new TextDecoder('utf-8').decode(bytes));
+          if(!packet||typeof packet!=='object'||Array.isArray(packet))throw new Error('Formato de pacote inválido.');
+          displayEsp32Packet(packet);
+        }catch(error){
+          $('esp-device-status').textContent='Pacote inválido';
+          $('esp-support-note').textContent='Não foi possível interpretar a leitura BLE recebida.';
+        }
+      }
+      function scheduleEsp32Reconnect(device){
+        if(!device||intentionalDisconnect||!getLoginName())return;
+        if(reconnectTimer)return;
+        if(reconnectAttempts>=5){setEspBleState('Desconectado','disconnected');$('esp-support-note').textContent='Não foi possível reconectar. Toque em “Conectar ao ESP32” para tentar novamente.';return;}
+        const wait=Math.min(2000*(2**reconnectAttempts),20000);
+        reconnectAttempts++;
+        setEspBleState('Reconectando…','connecting');
+        $('esp-support-note').textContent=`A conexão caiu. Tentaremos novamente em ${Math.round(wait/1000)} segundos.`;
+        reconnectTimer=setTimeout(()=>{reconnectTimer=null;connectEsp32Device(device,true);},wait);
+      }
+      function handleEsp32Disconnect(event){
+        const disconnectedDevice=event?.target||esp32Device;
+        const hadDevice=Boolean(disconnectedDevice);
+        esp32Characteristic=null;
+        esp32Device=disconnectedDevice;
+        setEspBleState('Desconectado','disconnected');
+        $('esp-device-status').textContent='Sem conexão';
+        $('esp-bpm').innerHTML='— <small>BPM</small>';
+        $('esp-acceleration').innerHTML='— <small>g</small>';
+        $('esp-impact').textContent='Sem alerta';
+        $('esp-impact').classList.remove('alert');
+        $('esp-bpm-note').textContent='Aguardando dados do ESP32.';
+        $('esp-acceleration-note').textContent='Aguardando leitura do MPU6050.';
+        $('esp-impact-note').textContent='Aguardando leitura.';
+        $('esp-last-update').textContent='Nenhum pacote recebido.';
+        if(hadDevice)addEvent('ESP32 desconectado','Tentaremos reconectar automaticamente.');
+        if(!intentionalDisconnect)scheduleEsp32Reconnect(disconnectedDevice);
+      }
+      async function connectEsp32Device(device,automatic=false){
+        esp32Device=device;
+        device.addEventListener('gattserverdisconnected',handleEsp32Disconnect);
+        setEspBleState(automatic?'Reconectando…':'Conectando…','connecting');
+        try{
+          const server=device.gatt.connected?device.gatt:await device.gatt.connect();
+          const service=await server.getPrimaryService(ESP_BLE_SERVICE_UUID);
+          esp32Characteristic=await service.getCharacteristic(ESP_BLE_DATA_UUID);
+          await esp32Characteristic.startNotifications();
+          esp32Characteristic.removeEventListener('characteristicvaluechanged',handleEsp32Notification);
+          esp32Characteristic.addEventListener('characteristicvaluechanged',handleEsp32Notification);
+          intentionalDisconnect=false;
+          reconnectAttempts=0;
+          try{sessionStorage.removeItem(disconnectStorageKey);}catch{}
+          setEspBleState('Conectado','connected');
+          $('esp-device-status').textContent='Aguardando dados';
+          $('esp-support-note').textContent='Conectado. O ESP32 envia as leituras automaticamente a cada 20 segundos.';
+          addEvent('ESP32 conectado','Bluetooth LE conectado ao painel.');
+          return true;
+        }catch(error){
+          esp32Characteristic=null;
+          if(automatic){setEspBleState('Reconectando…','connecting');scheduleEsp32Reconnect(device);return false;}
+          intentionalDisconnect=true;
+          if(device.gatt&&device.gatt.connected)device.gatt.disconnect();
+          throw error;
+        }
+      }
+      async function autoConnectRememberedEsp32(){
+        if(!bleSupported||!navigator.bluetooth.getDevices||!getLoginName())return;
+        try{
+          let disabled=false;try{disabled=sessionStorage.getItem(disconnectStorageKey)==='1';}catch{}
+          if(disabled)return;
+          const devices=await navigator.bluetooth.getDevices();
+          const matches=devices.filter(device=>device.name==='AmparoESP32');
+          if(matches.length!==1)return;
+          $('esp-support-note').textContent='Encontramos o ESP32 autorizado neste navegador. Conectando…';
+          await connectEsp32Device(matches[0],true);
+        }catch(error){
+          $('esp-support-note').textContent='Não foi possível reconectar agora. Toque em “Conectar ao ESP32” para tentar novamente.';
+        }
+      }
+      async function connectEsp32(){
+        if(!bleSupported){
+          setEspBleState('Bluetooth indisponível','error');
+          $('esp-support-note').textContent='Abra este site em HTTPS no Chrome ou Edge para usar o Bluetooth.';
+          return;
+        }
+        setEspBleState('Conectando…','connecting');
+        $('esp-support-note').textContent='Na lista do navegador, escolha AmparoESP32.';
+        try{
+          const device=await navigator.bluetooth.requestDevice({filters:[{services:[ESP_BLE_SERVICE_UUID]}]});
+          intentionalDisconnect=false;
+          reconnectAttempts=0;
+          try{sessionStorage.removeItem(disconnectStorageKey);}catch{}
+          await connectEsp32Device(device,false);
+        }catch(error){
+          const cancelled=error&&error.name==='NotFoundError';
+          setEspBleState(cancelled?'Seleção cancelada':'Falha na conexão',cancelled?'disconnected':'error');
+          $('esp-support-note').textContent=cancelled?'Nenhum dispositivo foi selecionado.':'Verifique se o ESP32 está ligado e anunciando o serviço BLE.';
+        }
+      }
+      function disconnectEsp32(){
+        intentionalDisconnect=true;
+        reconnectAttempts=0;
+        if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;}
+        try{sessionStorage.setItem(disconnectStorageKey,'1');}catch{}
+        if(esp32Device&&esp32Device.gatt&&esp32Device.gatt.connected)esp32Device.gatt.disconnect();
+        else handleEsp32Disconnect({target:esp32Device});
+      }
+      $('esp-connect').addEventListener('click',connectEsp32);
+      $('esp-disconnect').addEventListener('click',disconnectEsp32);
+      if(!bleSupported){
+        setEspBleState('Bluetooth indisponível','error');
+        $('esp-support-note').textContent='Abra este site em HTTPS no Chrome ou Edge para usar o Bluetooth.';
+      }
+      paintProfile();
+      $('login-form').addEventListener('submit',event=>{event.preventDefault();const name=$('login-name').value.trim();if(!name){$('login-name').focus();return;}saveLoginName(name);$('person-input').value=name;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();$('page-title').focus({preventScroll:true});autoConnectRememberedEsp32();});
+      $('font-toggle').addEventListener('click',()=>{const enabled=document.documentElement.classList.toggle('large-text');$('font-toggle').setAttribute('aria-pressed',String(enabled));$('font-toggle').textContent=enabled?'Letras normais':'Aumentar letras';});
+      $('logout-button').addEventListener('click',()=>{disconnectEsp32();try{sessionStorage.removeItem(loginStorageKey);}catch{}$('dashboard').hidden=true;$('login-screen').hidden=false;$('login-name').focus();});
+      const rememberedName=getLoginName();
+      if(rememberedName){$('login-name').value=rememberedName;$('person-input').value=rememberedName;$('login-screen').hidden=true;$('dashboard').hidden=false;paintProfile();autoConnectRememberedEsp32();}
+    })();
+  </script>
+<script>if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body>
+</html>
